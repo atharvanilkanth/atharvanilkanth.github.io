@@ -190,8 +190,9 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--cobalt);outline-off
 .fig .track{fill:var(--hair)}
 .projects .wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px}
 .projects .wide .fig{order:2;margin:-26px -26px -26px 0;border-bottom:0;border-left:var(--wall) solid var(--midnight);display:flex;align-items:center}
+.projects .wide.flip .fig{order:0;margin:-26px 0 -26px -26px;border-left:0;border-right:var(--wall) solid var(--midnight)}
 .projects .wide .go{margin-top:14px}
-@media(max-width:900px){.projects .wide{grid-template-columns:1fr}.projects .wide .fig{order:0;margin:-26px -26px 22px;border-left:0;border-bottom:var(--wall) solid var(--midnight)}}
+@media(max-width:900px){.projects .wide{grid-template-columns:1fr}.projects .wide .fig,.projects .wide.flip .fig{border-right:0;order:0;margin:-26px -26px 22px;border-left:0;border-bottom:var(--wall) solid var(--midnight)}}
 .projects .lead{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:44px;align-items:center}
 .projects .lead .fig{margin:0;padding:0;border:0;background:none;
   --midnight:var(--panel-ink);--slate:var(--panel-soft);--plaster:transparent;--cobalt:var(--panel-r1);--saffron:var(--panel-accent)}
@@ -367,6 +368,17 @@ footer{border-top:1px solid var(--hair);padding:22px 0 150px;font-size:14px;colo
         <h3>Document automation for a medical practice</h3>
         <p>Scanned patient paperwork arrives by email. Azure Document Intelligence reads it, an LLM pulls out 16 fields, a verification step flags anything missing or inconsistent, and a person approves before the filled PDF goes out. Designed around HIPAA requirements from the first diagram.</p>
         <div class="stack">Power Automate / Azure Functions / Document Intelligence / Python</div>
+      </article>
+
+      <article class="wide flip">
+        <div class="fig"><svg viewBox="0 0 400 186" role="img" aria-label="Faxes from each clinic inbox are read, an LLM identifies the sender and patient, then the fax is filed to the patient chart for a known sender or left for staff if the sender is unknown or it looks like spam. The agent can read and tag but cannot delete."><rect class="n" x="6" y="60" width="72" height="36"/><text x="42.0" y="82.5" text-anchor="middle">Fax inbox</text><text class="s" x="42.0" y="111" text-anchor="middle">each clinic</text><path class="w" d="M78 78H91"/><polygon class="h" points="96,78 90,74.5 90,81.5"/><rect class="n" x="96" y="60" width="58" height="36"/><text x="125.0" y="82.5" text-anchor="middle">Read</text><text class="s" x="125.0" y="111" text-anchor="middle">page text</text><path class="w" d="M154 78H167"/><polygon class="h" points="172,78 166,74.5 166,81.5"/><rect class="n" x="172" y="60" width="58" height="36"/><text x="201.0" y="82.5" text-anchor="middle">LLM</text><text class="s" x="201.0" y="111" text-anchor="middle">sender, patient</text><path class="w" d="M230 78H244M244 34V122"/><path class="w" d="M244 34H253"/><polygon class="h" points="258,34 252,30.5 252,37.5"/><path class="w" d="M244 122H253"/><polygon class="h" points="258,122 252,118.5 252,125.5"/><rect class="n" x="258" y="17" width="136" height="34"/><circle class="c1" cx="274" cy="34" r="5"/><text x="286" y="38.5">File to chart</text><text class="s" x="326" y="66" text-anchor="middle">known sender</text><rect class="n" x="258" y="105" width="136" height="34"/><circle class="c2" cx="274" cy="122" r="5"/><text x="286" y="126.5">Leave for staff</text><text class="s" x="326" y="154" text-anchor="middle">unknown sender or spam</text><text class="s" x="6" y="178">Reads and tags only. It has no way to delete.</text></svg></div>
+        <div>
+          <div class="kind">AI agent, healthcare operations</div>
+          <h3>Fax triage agent</h3>
+          <p>A medical practice with several clinics gets 10 to 15 faxes a day across separate inboxes, and about one in ten is spam. Staff used to open each one, work out who sent it and which patient it was about, and file it by hand.</p>
+          <p>The agent works the EHR's web fax inbox the way a person would. It reads each fax, uses an LLM to identify the sender and the patient, looks the patient up, and files the fax under the right chart heading with the right reviewer, following the practice's own list of known senders. Anything unfamiliar or suspicious stays in the inbox for staff. It can read and tag, but it has no way to delete.</p>
+          <div class="stack">Power Automate Desktop / Azure OpenAI / browser automation</div>
+        </div>
       </article>
 
       <article class="half">
